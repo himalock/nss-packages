@@ -126,7 +126,7 @@ load_ecm() {
     modinfo ecm | awk '/depends/{gsub(",","\n",$NF);print $NF}' | xargs -r -n 1 modprobe
     set_front_end $get_front_end_mode
     modprobe ecm
-    echo 1 > /sys/kernel/debug/ecm/ecm_classifier_default/accel_delay_pkts
+    echo 2 > /sys/kernel/debug/ecm/ecm_classifier_default/accel_delay_pkts
   }
 
   # shellcheck disable=1091
